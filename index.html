@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Клиника превентивной медицины</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background: #f9f9f9;
+            color: #1a1a1a;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            outline: none;
+        }
+
+        section {
+            padding: 80px 5%;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: 1s ease;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Sticky CTA */
+        .cta-sticky {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: #004d40;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            z-index: 1000;
+            transition: 0.3s;
+        }
+
+        .cta-sticky:hover {
+            background-color: #00796b;
+        }
+
+        /* Hero */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            overflow: hidden;
+        }
+
+        .hero video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            max-width: 700px;
+        }
+
+        .hero button {
+            background-color: #004d40;
+            color: white;
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+
+        .hero button:hover {
+            background-color: #00796b;
+        }
+
+        /* About */
+        .about {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            align-items: start;
+        }
+
+        .about .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+            transition: 0.3s;
+        }
+
+        .about .card:hover {
+            transform: translateY(-10px) scale(1.02);
+        }
+
+        .about h2 {
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            color: #004d40;
+        }
+
+        .about p {
+            font-size: 1rem;
+            color: #333;
+        }
+
+        /* Services */
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .services .service-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+            transition: 0.3s;
+        }
+
+        .services .service-card:hover {
+            transform: translateY(-10px) scale(1.02);
+        }
+
+        .services h3 {
+            margin-bottom: 10px;
+            color: #004d40;
+        }
+
+        .services p {
+            font-size: 0.95rem;
+            color: #555;
+        }
+
+        /* Contacts */
+        .contacts {
+            background: #004d40;
+            color: white;
+            text-align: center;
+            padding: 60px 5%;
+        }
+
+        .contacts h2 {
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+
+        .contacts p {
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+
+        .contacts form {
+            margin-top: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .contacts input,
+        .contacts textarea {
+            width: 100%;
+            max-width: 400px;
+            padding: 12px 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: none;
+        }
+
+        .contacts button {
+            background: #f9f9f9;
+            color: #004d40;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .contacts button:hover {
+            background: #e0f2f1;
+        }
+
+        /* Map */
+        .map-container {
+            margin-top: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            height: 300px;
+        }
+
+        @media(max-width:768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Sticky CTA -->
+    <a href="#contacts" class="cta-sticky">Записаться</a>
+
+    <!-- Hero -->
+    <section class="hero visible">
+        <video src="https://www.w3schools.com/howto/rain.mp4" autoplay muted loop></video>
+        <h1>Клиника превентивной медицины</h1>
+        <p>Премиум подход к вашему здоровью. Индивидуальные программы, VIP-кабинеты, современные методики профилактики.
+        </p>
+        <button onclick="document.getElementById('contacts').scrollIntoView({behavior:'smooth'})">Записаться на
+            консультацию</button>
+    </section>
+
+    <!-- About -->
+    <section class="about">
+        <div class="card">
+            <h2>Почему нас выбирают</h2>
+            <p>Высокий уровень сервиса, сертифицированные специалисты, индивидуальный подход к каждому пациенту.</p>
+        </div>
+        <div class="card">
+            <h2>Как проходит визит</h2>
+            <video src="https://www.w3schools.com/howto/rain.mp4" autoplay muted loop width="100%"></video>
+            <p>Процедуры проходят в комфортной обстановке с полным соблюдением приватности.</p>
+        </div>
+        <div class="card">
+            <h2>VIP кабинет</h2>
+            <p>Для максимальной конфиденциальности и удобства пациентов предусмотрены отдельные VIP-кабинеты.</p>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section class="services">
+        <div class="service-card">
+            <h3>Обследование</h3>
+            <p>Комплексная диагностика для оценки здоровья и профилактики заболеваний.</p>
+        </div>
+        <div class="service-card">
+            <h3>Консультации</h3>
+            <p>Индивидуальные консультации с врачами высокой квалификации.</p>
+        </div>
+        <div class="service-card">
+            <h3>Программы профилактики</h3>
+            <p>Персонализированные программы для поддержания здоровья и долголетия.</p>
+        </div>
+        <div class="service-card">
+            <h3>Вакцинация</h3>
+            <p>Современные методики профилактической вакцинации для всех возрастов.</p>
+        </div>
+        <div class="service-card">
+            <h3>Лаборатория</h3>
+            <p>Современные лабораторные исследования с быстрыми результатами.</p>
+        </div>
+    </section>
+
+    <!-- Contacts -->
+    <section class="contacts" id="contacts">
+        <h2>Контакты</h2>
+        <p>Адрес: г. Москва, ул. Примерная, д.1</p>
+        <p>Телефон: +7 999 123-45-67</p>
+        <form>
+            <input type="text" placeholder="Ваше имя" required>
+            <input type="email" placeholder="Email" required>
+            <textarea placeholder="Сообщение" rows="4" required></textarea>
+            <button>Отправить</button>
+        </form>
+        <div class="map-container">
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2244.626194722073!2d37.62039387604549!3d55.75321598055242!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x414ab0b3b9f56b11%3A0x0!2z0JrQu9Cw0L3QvtC00L3QviDQvtCx0LjQu9GM0YDRgtC-0LLQsA!5e0!3m2!1sru!2s!4v1697000000000"
+                width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </section>
+
+    <script>
+        // Анимация появления блоков при скролле
+        const sections = document.querySelectorAll('section:not(.hero)');
+        const options = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, options);
+
+        sections.forEach(section => observer.observe(section));
+    </script>
+
+</body>
+
+</html>
